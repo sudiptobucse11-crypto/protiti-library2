@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রতীতি লাইব্রেরী | Prôtiti Library</title>
+    <meta name="description" content="প্রতীতি লাইব্রেরী - একটি আধুনিক গণগ্রন্থাগার | Prôtiti Library - A Modern Public Library">
+    <meta name="keywords" content="library, বাংলা, বই, গ্রন্থাগার, প্রতীতি, Bangladesh, books, digital library">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5c3a;
+            --primary-light: #2a7d4f;
+            --primary-dark: #0f3d24;
+            --gold: #c8a052;
+            --gold-light: #dbbf7a;
+            --gold-dark: #a07828;
+            --accent: #8b4513;
+            --bg: #f9f6f0;
+            --bg-card: #ffffff;
+            --bg-alt: #f0ece4;
+            --text: #2c2416;
+            --text-secondary: #5c5040;
+            --text-light: #7a6e5e;
+            --border: #e0d8c8;
+            --shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 20px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-bn: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            --font-en: 'Poppins', sans-serif;
+            --nav-height: 72px;
+            --sidebar-width: 280px;
+        }
+
+        [data-theme="dark"] {
+            --bg: #1a1a1a;
+            --bg-card: #252525;
+            --bg-alt: #2a2a2a;
+            --text: #e8e4dc;
+            --text-secondary: #c4bdb0;
+            --text-light: #a09888;
+            --border: #3a3530;
+            --shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+            --primary: #2a8d5a;
+            --primary-light: #3aad6e;
+            --primary-dark: #1a5c3a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        body {
+            font-family: var(--font-bn);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            transition: background var(--transition), color var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        body.en {
+            font-family: var(--font-en);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-alt);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bg-card);
+            border-bottom: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            padding: 0 2rem;
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all var(--transition);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text);
+        }
+        .nav-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #fff;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .nav-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+        }
+        [data-theme="dark"] .nav-title {
+            color: var(--gold-light);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all var(--transition);
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--primary);
+            color: #fff;
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            color: var(--text);
+        }
+        .btn-icon:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .btn-lang {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all var(--transition);
+            color: var(--primary);
+            font-family: var(--font-bn);
+        }
+        .btn-lang:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a4a30 40%, var(--primary) 100%);
+            color: #fff;
+            padding: 80px 2rem 100px;
+            text-align: center;
+            overflow: hidden;
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: -1px;
+        }
+        .hero .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: #1a1a1a;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: var(--gold);
+            color: #1a1a1a;
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all var(--transition);
+            cursor: pointer;
+            border: none;
+            letter-spacing: 0.3px;
+        }
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(200, 160, 82, 0.4);
+        }
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid #fff;
+            transition: all var(--transition);
+            cursor: pointer;
+            margin-left: 12px;
+        }
+        .btn-secondary:hover {
+            background: #fff;
+            color: var(--primary-dark);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 70px 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            position: relative;
+            display: inline-block;
+        }
+        [data-theme="dark"] .section-header h2 {
+            color: var(--gold-light);
+        }
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: -60px auto 30px;
+            position: relative;
+            z-index: 10;
+            max-width: 1100px;
+            padding: 0 2rem;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--bg-alt);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        .card-body {
+            padding: 18px;
+        }
+        .card-body h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .card-body p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .card-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: var(--primary-light);
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .card-badge.gold {
+            background: var(--gold);
+            color: #1a1a1a;
+        }
+
+        /* Notice Board */
+        .notice-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .notice-item {
+            background: var(--bg-card);
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .notice-item:hover {
+            background: var(--bg-alt);
+            border-left-color: var(--gold);
+        }
+        .notice-item.important {
+            border-left-color: #e74c3c;
+            background: #fef5f5;
+        }
+        [data-theme="dark"] .notice-item.important {
+            background: #2a1a1a;
+        }
+        .notice-date {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        .notice-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            flex-shrink: 0;
+        }
+        .notice-item.important .notice-dot {
+            background: #e74c3c;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 12px rgba(231, 76, 60, 0);
+            }
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .gallery-item {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            background: var(--bg-alt);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: #ddd;
+            padding: 50px 2rem 20px;
+            text-align: center;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            text-align: left;
+        }
+        .footer h4 {
+            color: var(--gold-light);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        .footer p,
+        .footer a {
+            color: #bbb;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: block;
+            margin: 4px 0;
+        }
+        .footer a:hover {
+            color: #fff;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 16px;
+            font-size: 0.8rem;
+            color: #999;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #fff;
+            cursor: pointer;
+        }
+        .lightbox.active {
+            display: flex;
+        }
+
+        /* Member Dashboard */
+        .member-dash {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            max-width: 600px;
+            margin: 30px auto;
+            text-align: center;
+        }
+        .member-card-preview {
+            background: linear-gradient(135deg, #1a5c3a, #2a7d4f);
+            color: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px auto;
+            max-width: 380px;
+            text-align: left;
+            box-shadow: 0 8px 30px rgba(26, 92, 58, 0.4);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--bg);
+            color: var(--text);
+            transition: all var(--transition);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 92, 58, 0.1);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Admin Panel */
+        .admin-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: var(--bg);
+            overflow-y: auto;
+        }
+        .admin-overlay.active {
+            display: flex;
+        }
+        .admin-sidebar {
+            width: var(--sidebar-width);
+            background: #1a1a1a;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+        .admin-sidebar h3 {
+            color: var(--gold-light);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        .admin-sidebar button {
+            display: block;
+            width: 100%;
+            padding: 10px 14px;
+            background: transparent;
+            border: none;
+            color: #ccc;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .admin-sidebar button:hover,
+        .admin-sidebar button.active {
+            background: #333;
+            color: #fff;
+        }
+        .admin-sidebar .btn-danger {
+            background: #c0392b;
+            color: #fff;
+            margin-top: auto;
+            text-align: center;
+        }
+        .admin-main {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            height: 100vh;
+        }
+        .admin-panel-section {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .admin-panel-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        .admin-table th,
+        .admin-table td {
+            padding: 10px;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+        .admin-table th {
+            background: var(--bg-alt);
+            font-weight: 600;
+        }
+        .btn-sm {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .btn-edit {
+            background: #3498db;
+            color: #fff;
+        }
+        .btn-del {
+            background: #e74c3c;
+            color: #fff;
+        }
+        .btn-save {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-sm:hover {
+            opacity: 0.85;
+        }
+
+        /* Page content sections */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.4s;
+        }
+        .page-content.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: var(--bg-card);
+                flex-direction: column;
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+                border-bottom: 2px solid var(--border);
+                z-index: 999;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                margin-top: -40px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .admin-overlay {
+                flex-direction: column;
+            }
+            .admin-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 12px;
+                overflow-x: auto;
+            }
+            .admin-sidebar button {
+                width: auto;
+                font-size: 0.75rem;
+                padding: 6px 10px;
+                white-space: nowrap;
+            }
+            .admin-main {
+                height: auto;
+                padding: 16px;
+            }
+            .hero {
+                padding: 50px 1rem 70px;
+                min-height: 380px;
+            }
+        }
+        @media (max-width: 500px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            .section {
+                padding: 40px 1rem;
+            }
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar" id="navbar">
+        <a class="nav-brand" onclick="navigateTo('home')">
+            <div class="nav-logo">📚</div>
+            <span class="nav-title" data-lang-key="libraryName">প্রতীতি লাইব্রেরী</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a onclick="navigateTo('home')" class="active" data-lang-key="navHome">হোম</a></li>
+            <li><a onclick="navigateTo('about')" data-lang-key="navAbout">পরিচিতি</a></li>
+            <li><a onclick="navigateTo('books')" data-lang-key="navBooks">বই</a></li>
+            <li><a onclick="navigateTo('gallery')" data-lang-key="navGallery">গ্যালারি</a></li>
+            <li><a onclick="navigateTo('events')" data-lang-key="navEvents">ইভেন্ট</a></li>
+            <li><a onclick="navigateTo('notices')" data-lang-key="navNotices">নোটিশ</a></li>
+            <li><a onclick="navigateTo('membership')" data-lang-key="navMembership">সদস্যপদ</a></li>
+            <li><a onclick="navigateTo('contact')" data-lang-key="navContact">যোগাযোগ</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="btn-lang" onclick="toggleLanguage()" id="btnLang">🌐 English</button>
+            <button class="btn-icon" onclick="toggleTheme()" id="btnTheme" title="Theme Toggle">🌓</button>
+            <button class="btn-icon" onclick="openAdminLogin()" title="Admin Panel">⚙️</button>
+            <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('show')">☰</button>
+        </div>
+    </nav>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <div id="mainContent">
+        <!-- HOME PAGE -->
+        <div class="page-content active" id="page-home">
+            <!-- Hero -->
+            <section class="hero">
+                <div class="hero-content">
+                    <span class="hero-badge" data-lang-key="heroBadge">📖 জ্ঞানের আলো ছড়িয়ে দিচ্ছি</span>
+                    <h1 data-lang-key="heroTitle">প্রতীতি লাইব্রেরীতে স্বাগতম</h1>
+                    <p class="subtitle" data-lang-key="heroSubtitle">১৯৮৫ সাল থেকে জ্ঞান, সংস্কৃতি ও সম্প্রদায়ের সেবায় নিবেদিত</p>
+                    <button class="btn-primary" onclick="navigateTo('membership')" data-lang-key="heroBtn">সদস্য হোন আজই</button>
+                    <button class="btn-secondary" onclick="navigateTo('books')" data-lang-key="heroBtn2">বই দেখুন</button>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-number" id="statBooks">25,000+</div><div class="stat-label" data-lang-key="statBooks">বই সংগ্রহ</div></div>
+                <div class="stat-card"><div class="stat-number" id="statMembers">3,200+</div><div class="stat-label" data-lang-key="statMembers">সক্রিয় সদস্য</div></div>
+                <div class="stat-card"><div class="stat-number">৩৮+</div><div class="stat-label" data-lang-key="statYears">বছরের সেবা</div></div>
+                <div class="stat-card"><div class="stat-number">৪৫০+</div><div class="stat-label" data-lang-key="statEvents">বার্ষিক ইভেন্ট</div></div>
+            </div>
+
+            <!-- Featured Books -->
+            <section class="section">
+                <div class="section-header"><h2 data-lang-key="featuredBooks">📚 বৈশিষ্ট্যযুক্ত বই</h2><p data-lang-key="featuredBooksSub">আমাদের সংগ্রহ থেকে নির্বাচিত কিছু বই</p></div>
+                <div class="card-grid" id="featuredBooksGrid"></div>
+                <div style="text-align:center;margin-top:24px;"><button class="btn-primary" onclick="navigateTo('books')" data-lang-key="viewAllBooks">সব বই দেখুন →</button></div>
+            </section>
+
+            <!-- Latest Notices -->
+            <section class="section" style="background:var(--bg-alt);border-radius:var(--radius-lg);margin:0 2rem 40px;max-width:1300px;">
+                <div class="section-header"><h2 data-lang-key="latestNotices">📢 সর্বশেষ নোটিশ</h2></div>
+                <ul class="notice-list" id="latestNoticesList"></ul>
+                <div style="text-align:center;margin-top:16px;"><button class="btn-secondary" style="color:var(--text);border-color:var(--primary);" onclick="navigateTo('notices')" data-lang-key="viewAllNotices">সব নোটিশ →</button></div>
+            </section>
+
+            <!-- Gallery Preview -->
+            <section class="section">
+                <div class="section-header"><h2 data-lang-key="galleryPreview">🖼️ গ্যালারি প্রিভিউ</h2></div>
+                <div class="gallery-grid" id="galleryPreviewGrid"></div>
+                <div style="text-align:center;margin-top:24px;"><button class="btn-primary" onclick="navigateTo('gallery')" data-lang-key="viewGallery">সম্পূর্ণ গ্যালারি →</button></div>
+            </section>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div class="page-content" id="page-about">
+            <section class="section">
+                <div class="section-header"><h2 data-lang-key="aboutTitle">📖 প্রতীতি লাইব্রেরী সম্পর্কে</h2></div>
+                <div style="max-width:800px;margin:0 auto;text-align:center;">
+                    <p style="font-size:1.1rem;line-height:2;" data-lang-key="aboutDesc">প্রতীতি লাইব্রেরী ১৯৮৫ সালে প্রতিষ্ঠিত একটি অলাভজনক গণগ্রন্থাগার। আমাদের লক্ষ্য জ্ঞান ও সংস্কৃতির প্রসার ঘটানো। এখানে রয়েছে ২৫,০০০-এরও বেশি বই, ডিজিটাল রিসোর্স, এবং নিয়মিত সাংস্কৃতিক অনুষ্ঠান। আমরা সকল বয়সের পাঠকের জন্য উন্মুক্ত।</p>
+                </div>
+                <!-- Founder -->
+                <div style="max-width:700px;margin:40px auto;background:var(--bg-card);border-radius:var(--radius-lg);padding:30px;box-shadow:var(--shadow);text-align:center;" id="founderSection">
+                    <div style="font-size:5rem;">👤</div>
+                    <h3 id="founderName">জনাব আব্দুর রহমান</h3>
+                    <p style="color:var(--gold);font-weight:600;">প্রতিষ্ঠাতা</p>
+                    <p id="founderBio" style="line-height:1.8;">শিক্ষানুরাগী ও সমাজসেবক জনাব আব্দুর রহমান ১৯৮৫ সালে এই লাইব্রেরি প্রতিষ্ঠা করেন। তাঁর অক্লান্ত পরিশ্রমে এটি আজ একটি সমৃদ্ধ প্রতিষ্ঠান।</p>
+                </div>
+                <!-- Chairman -->
+                <div style="max-width:700px;margin:40px auto;background:var(--bg-card);border-radius:var(--radius-lg);padding:30px;box-shadow:var(--shadow);text-align:center;" id="chairmanSection">
+                    <div style="font-size:5rem;">👤</div>
+                    <h3 id="chairmanName">জনাবা ফাতেমা বেগম</h3>
+                    <p style="color:var(--gold);font-weight:600;">চেয়ারম্যান</p>
+                    <p id="chairmanBio" style="line-height:1.8;">জনাবা ফাতেমা বেগম ২০১০ সাল থেকে চেয়ারম্যান হিসেবে দায়িত্ব পালন করছেন। তাঁর নেতৃত্বে লাইব্রেরি ডিজিটালাইজেশন ও সম্প্রসারণ হয়েছে।</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- BOOKS PAGE -->
+        <div class="page-content" id="page-books">
+            <section class="section">
+                <div class="section-header"><h2 data-lang-key="booksTitle">📚 বই সংগ্রহ</h2></div>
+                <div style="max-width:500px;margin:0 auto 30px;">
+                    <input type="text" id="bookSearch" placeholder="বই খুঁজুন... (নাম, লেখক, ক্যাটাগরি)" style="width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:25px;font-family:inherit;font-size:1rem;background:var(--bg-card);color:var(--text);" oninput="renderBooks()">
+                </div>
+                <div class="card-grid" id="allBooksGrid"></div>
+            </section>
+        </div>
+
+        <!-- GALLERY PAGE -->
+        <div class="page-content" id="page-gallery">
+            <section class="section">
+                <div class="section-header"><h2 data-lang-key="galleryTitle">🖼️ ফটো গ্যালারি</h2></div>
+                <div class="gallery-grid" id="fullGalleryGrid"></div>
+            </section>
+        </div>
+
+        <!-- EVENTS PAGE -->
+        <div class="page-content" id="page-events">
+            <section class="section">
+                <div class="section-header"><h2 data-lang-key="eventsTitle">📅 ইভেন্ট ও প্রোগ্রাম</h2></div>
+                <div class="card-grid" id="eventsGrid"></div>
+            </section>
+        </div>
+
+        <!-- NOTICES PAGE -->
+        <div class="page-content" id="page-notices">
+            <section class="section">
+                <div class="section-header"><h2 data-lang-key="noticesTitle">📢 নোটিশ বোর্ড</h2></div>
+                <ul class="notice-list" id="allNoticesList"></ul>
+            </section>
+        </div>
+
+        <!-- MEMBERSHIP PAGE -->
+        <div class="page-content" id="page-membership">
+            <section class="section">
+                <div class="section-header"><h2 data-lang-key="membershipTitle">📝 সদস্যপদ নিবন্ধন</h2></div>
+                <div class="member-dash">
+                    <form id="membershipForm" onsubmit="registerMember(event)">
+                        <div class="form-row">
+                            <div class="form-group"><label data-lang-key="fullName">পূর্ণ নাম</label><input type="text" id="memName" required></div>
+                            <div class="form-group"><label data-lang-key="phone">ফোন নম্বর</label><input type="tel" id="memPhone" required></div>
+                        </div>
+                        <div class="form-group"><label data-lang-key="email">ইমেইল</label><input type="email" id="memEmail" required></div>
+                        <div class="form-group"><label data-lang-key="address">ঠিকানা</label><textarea id="memAddress" rows="2" required></textarea></div>
+                        <button type="submit" class="btn-primary" style="width:100%;" data-lang-key="registerBtn">নিবন্ধন করুন</button>
+                    </form>
+                    <div id="memberCardPreview" style="display:none;" class="member-card-preview">
+                        <p style="font-size:0.8rem;opacity:0.8;">প্রতীতি লাইব্রেরী সদস্য কার্ড</p>
+                        <h4 id="previewName" style="margin:4px 0;"></h4>
+                        <p style="font-size:0.85rem;" id="previewId"></p>
+                        <p style="font-size:0.8rem;opacity:0.7;">সদস্য নং: <span id="previewMemNo"></span></p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div class="page-content" id="page-contact">
+            <section class="section">
+                <div class="section-header"><h2 data-lang-key="contactTitle">📞 যোগাযোগ করুন</h2></div>
+                <div style="max-width:600px;margin:0 auto;background:var(--bg-card);padding:30px;border-radius:var(--radius-lg);box-shadow:var(--shadow);">
+                    <p><strong>📍</strong> <span id="contactAddress">১২৩, লাইব্রেরি রোড, ঢাকা-১২০৫, বাংলাদেশ</span></p>
+                    <p><strong>📞</strong> <span id="contactPhone">+৮৮০-২-৫৫৫-১২৩৪</span></p>
+                    <p><strong>📧</strong> <span id="contactEmail">info@protitilibrary.org.bd</span></p>
+                    <p><strong>🕐</strong> <span data-lang-key="hours">শনি-বৃহস্পতি: সকাল ৯টা - সন্ধ্যা ৭টা | শুক্রবার বন্ধ</span></p>
+                    <form style="margin-top:20px;" onsubmit="submitFeedback(event)">
+                        <div class="form-group"><label data-lang-key="yourName">আপনার নাম</label><input type="text" required></div>
+                        <div class="form-group"><label data-lang-key="yourMessage">বার্তা</label><textarea rows="3" required></textarea></div>
+                        <button type="submit" class="btn-primary" style="width:100%;" data-lang-key="sendMsg">বার্তা পাঠান</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div><h4 data-lang-key="libraryName">প্রতীতি লাইব্রেরী</h4><p data-lang-key="footerTagline">জ্ঞানের আলোয় আলোকিত</p></div>
+            <div><h4 data-lang-key="quickLinks">গুরুত্বপূর্ণ লিঙ্ক</h4><a onclick="navigateTo('books')" data-lang-key="navBooks">বই</a><a onclick="navigateTo('events')" data-lang-key="navEvents">ইভেন্ট</a><a onclick="navigateTo('membership')" data-lang-key="navMembership">সদস্যপদ</a></div>
+            <div><h4 data-lang-key="contactUs">যোগাযোগ</h4><p id="footerAddress">১২৩, লাইব্রেরি রোড, ঢাকা-১২০৫</p><p id="footerPhone">+৮৮০-২-৫৫৫-১২৩৪</p><p id="footerEmail">info@protitilibrary.org.bd</p></div>
+        </div>
+        <div class="footer-bottom">© ২০২৪ প্রতীতি লাইব্রেরী | সর্বস্বত্ব সংরক্ষিত | <span id="visitorCount">ভিজিটর: ৪৮,২৯১</span></div>
+    </footer>
+
+    <!-- ==================== LIGHTBOX ==================== -->
+    <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')"></div>
+
+    <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+    <div id="adminLoginModal" style="display:none;position:fixed;inset:0;z-index:11000;background:rgba(0,0,0,0.7);align-items:center;justify-content:center;">
+        <div style="background:var(--bg-card);padding:30px;border-radius:var(--radius-lg);max-width:400px;width:90%;box-shadow:var(--shadow-lg);">
+            <h3 style="text-align:center;margin-bottom:16px;">🔐 অ্যাডমিন লগইন</h3>
+            <div class="form-group"><label>ইউজারনেম</label><input type="text" id="adminUser" value="admin"></div>
+            <div class="form-group"><label>পাসওয়ার্ড</label><input type="password" id="adminPass" value="admin123"></div>
+            <button class="btn-primary" style="width:100%;" onclick="adminLogin()">লগইন</button>
+            <button style="width:100%;margin-top:8px;background:transparent;border:none;cursor:pointer;color:var(--text-secondary);" onclick="document.getElementById('adminLoginModal').style.display='none'">বাতিল</button>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN PANEL OVERLAY ==================== -->
+    <div class="admin-overlay" id="adminOverlay">
+        <div class="admin-sidebar" id="adminSidebar">
+            <h3>⚙️ অ্যাডমিন প্যানেল</h3>
+            <button class="active" onclick="switchAdminTab('dashboard')">📊 ড্যাশবোর্ড</button>
+            <button onclick="switchAdminTab('manageFounder')">👤 প্রতিষ্ঠাতা</button>
+            <button onclick="switchAdminTab('manageChairman')">👤 চেয়ারম্যান</button>
+            <button onclick="switchAdminTab('manageBooks')">📚 বই ব্যবস্থাপনা</button>
+            <button onclick="switchAdminTab('manageEvents')">📅 ইভেন্ট</button>
+            <button onclick="switchAdminTab('manageNotices')">📢 নোটিশ</button>
+            <button onclick="switchAdminTab('manageGallery')">🖼️ গ্যালারি</button>
+            <button onclick="switchAdminTab('manageMembers')">👥 সদস্য</button>
+            <button onclick="switchAdminTab('settings')">⚙️ সেটিংস</button>
+            <button class="btn-danger" onclick="closeAdmin()">🚪 লগআউট</button>
+        </div>
+        <div class="admin-main" id="adminMainContent">
+            <!-- Dynamically filled -->
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA STORE ====================
+        const defaultData = {
+            libraryName: 'প্রতীতি লাইব্রেরী',
+            libraryNameEn: 'Prôtiti Library',
+            address: '১২৩, লাইব্রেরি রোড, ঢাকা-১২০৫, বাংলাদেশ',
+            addressEn: '123, Library Road, Dhaka-1205, Bangladesh',
+            phone: '+৮৮০-২-৫৫৫-১২৩৪',
+            email: 'info@protitilibrary.org.bd',
+            founder: { name: 'জনাব আব্দুর রহমান', nameEn: 'Mr. Abdur Rahman', bio: 'শিক্ষানুরাগী ও সমাজসেবক জনাব আব্দুর রহমান ১৯৮৫ সালে এই লাইব্রেরি প্রতিষ্ঠা করেন।',
+                bioEn: 'A passionate educator and social worker, Mr. Abdur Rahman founded this library in 1985.' },
+            chairman: { name: 'জনাবা ফাতেমা বেগম', nameEn: 'Ms. Fatema Begum', bio: 'জনাবা ফাতেমা বেগম ২০১০ সাল থেকে চেয়ারম্যান হিসেবে দায়িত্ব পালন করছেন।',
+                bioEn: 'Ms. Fatema Begum has been serving as Chairman since 2010.' },
+            books: [
+                { id: 1, title: 'বাংলা সাহিত্যের ইতিহাস', titleEn: 'History of Bengali Literature', author: 'ড. মুহম্মদ শহীদুল্লাহ',
+                    authorEn: 'Dr. Muhammad Shahidullah', category: 'সাহিত্য', categoryEn: 'Literature', isbn: '978-984-00-0001',
+                    cover: '📕', available: 5, total: 8 },
+                { id: 2, title: 'পদ্মা নদীর মাঝি', titleEn: 'Boatman of Padma', author: 'মানিক বন্দ্যোপাধ্যায়',
+                    authorEn: 'Manik Bandyopadhyay', category: 'উপন্যাস', categoryEn: 'Novel', isbn: '978-984-00-0002',
+                    cover: '📗', available: 3, total: 6 },
+                { id: 3, title: 'কবিতা সমগ্র', titleEn: 'Complete Poems', author: 'রবীন্দ্রনাথ ঠাকুর', authorEn: 'Rabindranath Tagore',
+                    category: 'কবিতা', categoryEn: 'Poetry', isbn: '978-984-00-0003', cover: '📘', available: 10, total: 12 },
+                { id: 4, title: 'মুক্তিযুদ্ধের ইতিহাস', titleEn: 'History of Liberation War', author: 'মেজর রফিকুল ইসলাম',
+                    authorEn: 'Major Rafiqul Islam', category: 'ইতিহাস', categoryEn: 'History', isbn: '978-984-00-0004',
+                    cover: '📙', available: 2, total: 5 },
+                { id: 5, title: 'গণিতের মজা', titleEn: 'Fun with Mathematics', author: 'জাফর ইকবাল',
+                    authorEn: 'Zafar Iqbal', category: 'বিজ্ঞান', categoryEn: 'Science', isbn: '978-984-00-0005', cover: '📓',
+                    available: 7, total: 10 },
+                { id: 6, title: 'শিশুদের বিশ্বকোষ', titleEn: 'Children Encyclopedia', author: 'সম্পাদনা পরিষদ',
+                    authorEn: 'Editorial Board', category: 'রেফারেন্স', categoryEn: 'Reference', isbn: '978-984-00-0006',
+                    cover: '📔', available: 4, total: 4 },
+            ],
+            events: [
+                { id: 1, name: 'বইমেলা ২০২৪', nameEn: 'Book Fair 2024', date: '2024-12-15', time: '১০:০০ AM - ৬:০০ PM',
+                    location: 'লাইব্রেরি প্রাঙ্গণ', locationEn: 'Library Premises',
+                    desc: 'বার্ষিক বইমেলা অনুষ্ঠিত হবে।', descEn: 'Annual book fair will be held.', status: 'upcoming' },
+                { id: 2, name: 'কবিতা আবৃত্তি প্রতিযোগিতা', nameEn: 'Poetry Recitation Competition', date: '2024-11-20',
+                    time: '৩:০০ PM', location: 'অডিটোরিয়াম', locationEn: 'Auditorium',
+                    desc: 'সকল বয়সের জন্য উন্মুক্ত।', descEn: 'Open for all ages.', status: 'upcoming' },
+                { id: 3, name: 'শিশুদের গল্পের আসর', nameEn: 'Children Story Session', date: '2024-10-05', time: '১১:০০ AM',
+                    location: 'শিশু কর্নার', locationEn: 'Children Corner', desc: 'মজার গল্প ও ছড়া।',
+                    descEn: 'Fun stories and rhymes.', status: 'previous' },
+            ],
+            notices: [
+                { id: 1, title: 'নতুন বই এসেছে', titleEn: 'New Books Arrived', date: '২০২৪-১১-১৫', important: true,
+                    content: 'লাইব্রেরিতে নতুন ২০০টি বই যুক্ত হয়েছে।', contentEn: '200 new books added to the library.' },
+                { id: 2, title: 'ছুটির নোটিশ', titleEn: 'Holiday Notice', date: '২০২৪-১২-০১', important: false,
+                    content: 'বিজয় দিবস উপলক্ষে ১৬ ডিসেম্বর লাইব্রেরি বন্ধ থাকবে।',
+                    contentEn: 'Library will remain closed on 16th December.' },
+                { id: 3, title: 'সদস্যপদ নবায়ন', titleEn: 'Membership Renewal', date: '২০২৪-১১-০১', important: true,
+                    content: 'সকল সদস্যকে জানুয়ারির মধ্যে সদস্যপদ নবায়ন করতে অনুরোধ করা হচ্ছে।',
+                    contentEn: 'All members requested to renew by January.' },
+            ],
+            gallery: [
+                { id: 1, emoji: '📸', caption: 'বার্ষিক বইমেলা ২০২৩' },
+                { id: 2, emoji: '🎉', caption: 'স্বাধীনতা দিবস উদযাপন' },
+                { id: 3, emoji: '📚', caption: 'নতুন বই প্রদর্শনী' },
+                { id: 4, emoji: '🎤', caption: 'কবিতা আবৃত্তি অনুষ্ঠান' },
+                { id: 5, emoji: '👨‍👩‍👧‍👦', caption: 'শিশুদের গল্পের আসর' },
+                { id: 6, emoji: '🏆', caption: 'পাঠক পুরস্কার বিতরণ' },
+            ],
+            members: [],
+            visitorCount: 48291,
+            theme: 'light',
+            language: 'bn',
+        };
+
+        let data = JSON.parse(localStorage.getItem('protitiLibraryData')) || defaultData;
+        if (!localStorage.getItem('protitiLibraryData')) {
+            saveData();
+        }
+
+        function saveData() {
+            localStorage.setItem('protitiLibraryData', JSON.stringify(data));
+        }
+
+        function resetData() {
+            data = JSON.parse(JSON.stringify(defaultData));
+            saveData();
+            location.reload();
+        }
+
+        // ==================== STATE ====================
+        let currentPage = 'home';
+        let currentLang = data.language || 'bn';
+        let currentTheme = data.theme || 'light';
+        let adminLoggedIn = false;
+
+        // ==================== INITIALIZATION ====================
+        function init() {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            document.documentElement.lang = currentLang;
+            if (currentLang === 'en') document.body.classList.add('en');
+            else document.body.classList.remove('en');
+            updateAllTexts();
+            navigateTo('home');
+            renderFeaturedBooks();
+            renderLatestNotices();
+            renderGalleryPreview();
+            updateVisitorCount();
+            document.getElementById('btnTheme').textContent = currentTheme === 'dark' ? '☀️' : '🌓';
+            document.getElementById('btnLang').textContent = currentLang === 'bn' ? '🌐 English' : '🌐 বাংলা';
+            // Update contact info
+            document.getElementById('contactAddress').textContent = currentLang === 'bn' ? data.address : data
+            .addressEn;
+            document.getElementById('contactPhone').textContent = data.phone;
+            document.getElementById('contactEmail').textContent = data.email;
+            document.getElementById('footerAddress').textContent = currentLang === 'bn' ? data.address : data.addressEn;
+            document.getElementById('footerPhone').textContent = data.phone;
+            document.getElementById('footerEmail').textContent = data.email;
+            document.getElementById('founderName').textContent = currentLang === 'bn' ? data.founder.name : data.founder
+            .nameEn;
+            document.getElementById('founderBio').textContent = currentLang === 'bn' ? data.founder.bio : data.founder.bioEn;
+            document.getElementById('chairmanName').textContent = currentLang === 'bn' ? data.chairman.name : data.chairman
+            .nameEn;
+            document.getElementById('chairmanBio').textContent = currentLang === 'bn' ? data.chairman.bio : data.chairman
+            .bioEn;
+        }
+
+        function updateVisitorCount() {
+            data.visitorCount = (data.visitorCount || 48000) + Math.floor(Math.random() * 5);
+            document.getElementById('visitorCount').textContent = (currentLang === 'bn' ? 'ভিজিটর: ' : 'Visitors: ') + data
+                .visitorCount.toLocaleString('bn-IN');
+            saveData();
+        }
+
+        // ==================== NAVIGATION ====================
+        function navigateTo(page) {
+            currentPage = page;
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page-' + page);
+            if (target) target.classList.add('active');
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const pageIndex = ['home', 'about', 'books', 'gallery', 'events', 'notices', 'membership', 'contact']
+                .indexOf(page);
+            if (pageIndex >= 0 && navLinks[pageIndex]) navLinks[pageIndex].classList.add('active');
+            document.getElementById('navLinks').classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Render page-specific content
+            if (page === 'books') renderBooks();
+            if (page === 'gallery') renderFullGallery();
+            if (page === 'events') renderEvents();
+            if (page === 'notices') renderAllNotices();
+        }
+
+        // ==================== LANGUAGE SYSTEM ====================
+        function toggleLanguage() {
+            currentLang = currentLang === 'bn' ? 'en' : 'bn';
+            data.language = currentLang;
+            saveData();
+            document.documentElement.lang = currentLang;
+            if (currentLang === 'en') document.body.classList.add('en');
+            else document.body.classList.remove('en');
+            document.getElementById('btnLang').textContent = currentLang === 'bn' ? '🌐 English' : '🌐 বাংলা';
+            updateAllTexts();
+            init();
+            navigateTo(currentPage);
+        }
+
+        function updateAllTexts() {
+            const keys = document.querySelectorAll('[data-lang-key]');
+            keys.forEach(el => {
+                const key = el.getAttribute('data-lang-key');
+                if (translations[key]) {
+                    el.textContent = translations[key][currentLang] || translations[key]['bn'] || key;
+                }
+            });
+            document.querySelector('.nav-title').textContent = currentLang === 'bn' ? data.libraryName : data
+                .libraryNameEn;
+            document.getElementById('btnLang').textContent = currentLang === 'bn' ? '🌐 English' : '🌐 বাংলা';
+        }
+
+        const translations = {
+            libraryName: { bn: 'প্রতীতি লাইব্রেরী', en: 'Prôtiti Library' },
+            navHome: { bn: 'হোম', en: 'Home' },
+            navAbout: { bn: 'পরিচিতি', en: 'About' },
+            navBooks: { bn: 'বই', en: 'Books' },
+            navGallery: { bn: 'গ্যালারি', en: 'Gallery' },
+            navEvents: { bn: 'ইভেন্ট', en: 'Events' },
+            navNotices: { bn: 'নোটিশ', en: 'Notices' },
+            navMembership: { bn: 'সদস্যপদ', en: 'Membership' },
+            navContact: { bn: 'যোগাযোগ', en: 'Contact' },
+            heroBadge: { bn: '📖 জ্ঞানের আলো ছড়িয়ে দিচ্ছি', en: '📖 Spreading the Light of Knowledge' },
+            heroTitle: { bn: 'প্রতীতি লাইব্রেরীতে স্বাগতম', en: 'Welcome to Prôtiti Library' },
+            heroSubtitle: { bn: '১৯৮৫ সাল থেকে জ্ঞান, সংস্কৃতি ও সম্প্রদায়ের সেবায় নিবেদিত',
+                en: 'Dedicated to Knowledge, Culture & Community since 1985' },
+            heroBtn: { bn: 'সদস্য হোন আজই', en: 'Become a Member Today' },
+            heroBtn2: { bn: 'বই দেখুন', en: 'Browse Books' },
+            statBooks: { bn: 'বই সংগ্রহ', en: 'Book Collection' },
+            statMembers: { bn: 'সক্রিয় সদস্য', en: 'Active Members' },
+            statYears: { bn: 'বছরের সেবা', en: 'Years of Service' },
+            statEvents: { bn: 'বার্ষিক ইভেন্ট', en: 'Annual Events' },
+            featuredBooks: { bn: '📚 বৈশিষ্ট্যযুক্ত বই', en: '📚 Featured Books' },
+            featuredBooksSub: { bn: 'আমাদের সংগ্রহ থেকে নির্বাচিত কিছু বই', en: 'Selected books from our collection' },
+            viewAllBooks: { bn: 'সব বই দেখুন →', en: 'View All Books →' },
+            latestNotices: { bn: '📢 সর্বশেষ নোটিশ', en: '📢 Latest Notices' },
+            viewAllNotices: { bn: 'সব নোটিশ →', en: 'All Notices →' },
+            galleryPreview: { bn: '🖼️ গ্যালারি প্রিভিউ', en: '🖼️ Gallery Preview' },
+            viewGallery: { bn: 'সম্পূর্ণ গ্যালারি →', en: 'Full Gallery →' },
+            aboutTitle: { bn: '📖 প্রতীতি লাইব্রেরী সম্পর্কে', en: '📖 About Prôtiti Library' },
+            aboutDesc: {
+                bn: 'প্রতীতি লাইব্রেরী ১৯৮৫ সালে প্রতিষ্ঠিত একটি অলাভজনক গণগ্রন্থাগার। আমাদের লক্ষ্য জ্ঞান ও সংস্কৃতির প্রসার ঘটানো। এখানে রয়েছে ২৫,০০০-এরও বেশি বই, ডিজিটাল রিসোর্স, এবং নিয়মিত সাংস্কৃতিক অনুষ্ঠান। আমরা সকল বয়সের পাঠকের জন্য উন্মুক্ত।',
+                en: 'Prôtiti Library is a non-profit public library established in 1985. Our mission is to spread knowledge and culture. We have over 25,000 books, digital resources, and regular cultural events. We are open to readers of all ages.'
+            },
+            booksTitle: { bn: '📚 বই সংগ্রহ', en: '📚 Book Collection' },
+            galleryTitle: { bn: '🖼️ ফটো গ্যালারি', en: '🖼️ Photo Gallery' },
+            eventsTitle: { bn: '📅 ইভেন্ট ও প্রোগ্রাম', en: '📅 Events & Programs' },
+            noticesTitle: { bn: '📢 নোটিশ বোর্ড', en: '📢 Notice Board' },
+            membershipTitle: { bn: '📝 সদস্যপদ নিবন্ধন', en: '📝 Membership Registration' },
+            fullName: { bn: 'পূর্ণ নাম', en: 'Full Name' },
+            phone: { bn: 'ফোন নম্বর', en: 'Phone Number' },
+            email: { bn: 'ইমেইল', en: 'Email' },
+            address: { bn: 'ঠিকানা', en: 'Address' },
+            registerBtn: { bn: 'নিবন্ধন করুন', en: 'Register Now' },
+            contactTitle: { bn: '📞 যোগাযোগ করুন', en: '📞 Contact Us' },
+            hours: { bn: 'শনি-বৃহস্পতি: সকাল ৯টা - সন্ধ্যা ৭টা | শুক্রবার বন্ধ',
+                en: 'Sat-Thu: 9 AM - 7 PM | Friday Closed' },
+            yourName: { bn: 'আপনার নাম', en: 'Your Name' },
+            yourMessage: { bn: 'বার্তা', en: 'Message' },
+            sendMsg: { bn: 'বার্তা পাঠান', en: 'Send Message' },
+            footerTagline: { bn: 'জ্ঞানের আলোয় আলোকিত', en: 'Illuminated by the Light of Knowledge' },
+            quickLinks: { bn: 'গুরুত্বপূর্ণ লিঙ্ক', en: 'Quick Links' },
+            contactUs: { bn: 'যোগাযোগ', en: 'Contact Us' },
+        };
+
+        // ==================== THEME SYSTEM ====================
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            data.theme = currentTheme;
+            saveData();
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            document.getElementById('btnTheme').textContent = currentTheme === 'dark' ? '☀️' : '🌓';
+        }
+
+        // ==================== RENDER FUNCTIONS ====================
+        function getBookTitle(book) { return currentLang === 'bn' ? book.title : (book.titleEn || book.title); }
+
+        function getBookAuthor(book) { return currentLang === 'bn' ? book.author : (book.authorEn || book.author); }
+
+        function getBookCategory(book) { return currentLang === 'bn' ? book.category : (book.categoryEn || book.category); }
+
+        function renderFeaturedBooks() {
+            const grid = document.getElementById('featuredBooksGrid');
+            const books = data.books.slice(0, 4);
+            grid.innerHTML = books.map(b => `
+            <div class="card" onclick="navigateTo('books')">
+              <div class="card-img">${b.cover || '📖'}</div>
+              <div class="card-body">
+                <span class="card-badge">${getBookCategory(b)}</span>
+                <h3>${getBookTitle(b)}</h3>
+                <p>${getBookAuthor(b)}</p>
+                <small>${currentLang==='bn'?'উপলব্ধ':'Available'}: ${b.available}/${b.total}</small>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        function renderBooks() {
+            const grid = document.getElementById('allBooksGrid');
+            const search = (document.getElementById('bookSearch')?.value || '').toLowerCase();
+            let books = data.books;
+            if (search) {
+                books = books.filter(b =>
+                    getBookTitle(b).toLowerCase().includes(search) ||
+                    getBookAuthor(b).toLowerCase().includes(search) ||
+                    getBookCategory(b).toLowerCase().includes(search) ||
+                    (b.isbn || '').includes(search)
+                );
+            }
+            grid.innerHTML = books.map(b => `
+            <div class="card">
+              <div class="card-img">${b.cover || '📖'}</div>
+              <div class="card-body">
+                <span class="card-badge">${getBookCategory(b)}</span>
+                <h3>${getBookTitle(b)}</h3>
+                <p>${getBookAuthor(b)}</p>
+                <p><small>ISBN: ${b.isbn}</small></p>
+                <p><strong>${currentLang==='bn'?'উপলব্ধ':'Available'}: ${b.available}/${b.total}</strong></p>
+              </div>
+            </div>
+          `).join('');
+            if (books.length === 0) grid.innerHTML =
+                '<p style="text-align:center;grid-column:1/-1;">কোনো বই পাওয়া যায়নি | No books found</p>';
+        }
+
+        function renderLatestNotices() {
+            const list = document.getElementById('latestNoticesList');
+            const notices = data.notices.slice(0, 3);
+            list.innerHTML = notices.map(n => `
+            <li class="notice-item ${n.important?'important':''}">
+              <span class="notice-dot"></span>
+              <span class="notice-date">${n.date}</span>
+              <span><strong>${currentLang==='bn'?n.title:(n.titleEn||n.title)}</strong> - ${currentLang==='bn'?n.content:(n.contentEn||n.content)}</span>
+            </li>
+          `).join('');
+        }
+
+        function renderAllNotices() {
+            const list = document.getElementById('allNoticesList');
+            list.innerHTML = data.notices.map(n => `
+            <li class="notice-item ${n.important?'important':''}">
+              <span class="notice-dot"></span>
+              <span class="notice-date">${n.date}</span>
+              <span><strong>${currentLang==='bn'?n.title:(n.titleEn||n.title)}</strong> - ${currentLang==='bn'?n.content:(n.contentEn||n.content)}</span>
+            </li>
+          `).join('');
+            if (data.notices.length === 0) list.innerHTML =
+                '<li style="text-align:center;">কোনো নোটিশ নেই | No notices</li>';
+        }
+
+        function renderGalleryPreview() {
+            const grid = document.getElementById('galleryPreviewGrid');
+            const items = data.gallery.slice(0, 4);
+            grid.innerHTML = items.map(g => `
+            <div class="gallery-item" onclick="openLightbox('${g.emoji}')">${g.emoji}</div>
+          `).join('');
+        }
+
+        function renderFullGallery() {
+            const grid = document.getElementById('fullGalleryGrid');
+            grid.innerHTML = data.gallery.map(g => `
+            <div class="gallery-item" onclick="openLightbox('${g.emoji}')" title="${g.caption}">${g.emoji}</div>
+          `).join('');
+            if (data.gallery.length === 0) grid.innerHTML =
+                '<p style="text-align:center;grid-column:1/-1;">কোনো ছবি নেই | No photos</p>';
+        }
+
+        function renderEvents() {
+            const grid = document.getElementById('eventsGrid');
+            grid.innerHTML = data.events.map(e => `
+            <div class="card">
+              <div class="card-img">📅</div>
+              <div class="card-body">
+                <span class="card-badge ${e.status==='upcoming'?'':'gold'}">${e.status==='upcoming'?(currentLang==='bn'?'আসন্ন':'Upcoming'):(currentLang==='bn'?'পূর্ববর্তী':'Previous')}</span>
+                <h3>${currentLang==='bn'?e.name:(e.nameEn||e.name)}</h3>
+                <p>📅 ${e.date} | 🕐 ${e.time}</p>
+                <p>📍 ${currentLang==='bn'?e.location:(e.locationEn||e.location)}</p>
+                <p>${currentLang==='bn'?e.desc:(e.descEn||e.desc)}</p>
+              </div>
+            </div>
+          `).join('');
+            if (data.events.length === 0) grid.innerHTML =
+                '<p style="text-align:center;grid-column:1/-1;">কোনো ইভেন্ট নেই | No events</p>';
+        }
+
+        function openLightbox(content) {
+            const lb = document.getElementById('lightbox');
+            lb.textContent = content;
+            lb.classList.add('active');
+        }
+
+        // ==================== MEMBERSHIP ====================
+        function registerMember(event) {
+            event.preventDefault();
+            const name = document.getElementById('memName').value;
+            const phone = document.getElementById('memPhone').value;
+            const email = document.getElementById('memEmail').value;
+            const address = document.getElementById('memAddress').value;
+            const memNo = 'PRT-' + Date.now().toString(36).toUpperCase();
+            const member = { id: Date.now(), name, phone, email, address, memNo, joined: new Date().toISOString()
+                    .split('T')[0] };
+            data.members.push(member);
+            saveData();
+            document.getElementById('previewName').textContent = name;
+            document.getElementById('previewId').textContent = email;
+            document.getElementById('previewMemNo').textContent = memNo;
+            document.getElementById('memberCardPreview').style.display = 'block';
+            document.getElementById('membershipForm').reset();
+            alert(currentLang === 'bn' ? 'অভিনন্দন! আপনার সদস্যপদ নিবন্ধন সম্পন্ন হয়েছে। সদস্য নং: ' + memNo :
+                'Congratulations! Registration complete. Member No: ' + memNo);
+        }
+
+        function submitFeedback(event) {
+            event.preventDefault();
+            alert(currentLang === 'bn' ? 'আপনার বার্তা গৃহীত হয়েছে। ধন্যবাদ!' : 'Your message has been received. Thank you!');
+            event.target.reset();
+        }
+
+        // ==================== ADMIN PANEL ====================
+        function openAdminLogin() {
+            document.getElementById('adminLoginModal').style.display = 'flex';
+        }
+
+        function adminLogin() {
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+            if (user === 'admin' && pass === 'admin123') {
+                adminLoggedIn = true;
+                document.getElementById('adminLoginModal').style.display = 'none';
+                document.getElementById('adminOverlay').classList.add('active');
+                switchAdminTab('dashboard');
+            } else {
+                alert('ভুল ইউজারনেম বা পাসওয়ার্ড | Wrong username or password');
+            }
+        }
+
+        function closeAdmin() {
+            adminLoggedIn = false;
+            document.getElementById('adminOverlay').classList.remove('active');
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('#adminSidebar button').forEach(b => b.classList.remove('active'));
+            const buttons = document.querySelectorAll('#adminSidebar button');
+            const tabIndex = ['dashboard', 'manageFounder', 'manageChairman', 'manageBooks', 'manageEvents',
+                'manageNotices', 'manageGallery', 'manageMembers', 'settings'
+            ].indexOf(tab);
+            if (tabIndex >= 0 && buttons[tabIndex]) buttons[tabIndex].classList.add('active');
+
+            const main = document.getElementById('adminMainContent');
+            switch (tab) {
+                case 'dashboard':
+                    main.innerHTML = `
+                <h3>📊 অ্যাডমিন ড্যাশবোর্ড</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:20px;">
+                  <div style="background:var(--bg-card);padding:20px;border-radius:12px;text-align:center;box-shadow:var(--shadow);"><h2>${data.books.length}</h2><p>মোট বই</p></div>
+                  <div style="background:var(--bg-card);padding:20px;border-radius:12px;text-align:center;box-shadow:var(--shadow);"><h2>${data.members.length}</h2><p>মোট সদস্য</p></div>
+                  <div style="background:var(--bg-card);padding:20px;border-radius:12px;text-align:center;box-shadow:var(--shadow);"><h2>${data.events.length}</h2><p>মোট ইভেন্ট</p></div>
+                  <div style="background:var(--bg-card);padding:20px;border-radius:12px;text-align:center;box-shadow:var(--shadow);"><h2>${data.notices.length}</h2><p>মোট নোটিশ</p></div>
+                  <div style="background:var(--bg-card);padding:20px;border-radius:12px;text-align:center;box-shadow:var(--shadow);"><h2>${data.gallery.length}</h2><p>গ্যালারি আইটেম</p></div>
+                  <div style="background:var(--bg-card);padding:20px;border-radius:12px;text-align:center;box-shadow:var(--shadow);"><h2>${data.visitorCount.toLocaleString('bn-IN')}</h2><p>ভিজিটর</p></div>
+                </div>
+                <button class="btn-sm btn-del" style="margin-top:20px;" onclick="if(confirm('সব ডাটা রিসেট করবেন?')) resetData()">🔄 সব ডাটা রিসেট</button>
+              `;
+                    break;
+                case 'manageFounder':
+                    main.innerHTML = `
+                <h3>👤 প্রতিষ্ঠাতা তথ্য সম্পাদনা</h3>
+                <div class="form-group"><label>নাম (বাংলা)</label><input type="text" id="founderNameBn" value="${data.founder.name}"></div>
+                <div class="form-group"><label>Name (English)</label><input type="text" id="founderNameEn" value="${data.founder.nameEn}"></div>
+                <div class="form-group"><label>জীবনী (বাংলা)</label><textarea id="founderBioBn" rows="3">${data.founder.bio}</textarea></div>
+                <div class="form-group"><label>Biography (English)</label><textarea id="founderBioEn" rows="3">${data.founder.bioEn}</textarea></div>
+                <button class="btn-primary" onclick="saveFounder()">💾 সংরক্ষণ</button>
+              `;
+                    break;
+                case 'manageChairman':
+                    main.innerHTML = `
+                <h3>👤 চেয়ারম্যান তথ্য সম্পাদনা</h3>
+                <div class="form-group"><label>নাম (বাংলা)</label><input type="text" id="chairmanNameBn" value="${data.chairman.name}"></div>
+                <div class="form-group"><label>Name (English)</label><input type="text" id="chairmanNameEn" value="${data.chairman.nameEn}"></div>
+                <div class="form-group"><label>জীবনী (বাংলা)</label><textarea id="chairmanBioBn" rows="3">${data.chairman.bio}</textarea></div>
+                <div class="form-group"><label>Biography (English)</label><textarea id="chairmanBioEn" rows="3">${data.chairman.bioEn}</textarea></div>
+                <button class="btn-primary" onclick="saveChairman()">💾 সংরক্ষণ</button>
+              `;
+                    break;
+                case 'manageBooks':
+                    main.innerHTML = `
+                <h3>📚 বই ব্যবস্থাপনা</h3>
+                <button class="btn-primary" style="margin-bottom:16px;" onclick="addBookForm()">➕ নতুন বই যোগ</button>
+                <div id="bookFormContainer"></div>
+                <table class="admin-table"><thead><tr><th>কভার</th><th>শিরোনাম</th><th>লেখক</th><th>ক্যাটাগরি</th><th>ISBN</th><th>উপলব্ধ</th><th>অ্যাকশন</th></tr></thead><tbody>
+                ${data.books.map(b=>`<tr>
+                  <td>${b.cover}</td><td>${b.title}</td><td>${b.author}</td><td>${b.category}</td><td>${b.isbn}</td><td>${b.available}/${b.total}</td>
+                  <td><button class="btn-sm btn-edit" onclick="editBook(${b.id})">✏️</button> <button class="btn-sm btn-del" onclick="deleteBook(${b.id})">🗑️</button></td>
+                </tr>`).join('')}
+                </tbody></table>
+              `;
+                    break;
+                case 'manageEvents':
+                    main.innerHTML = `
+                <h3>📅 ইভেন্ট ব্যবস্থাপনা</h3>
+                <button class="btn-primary" style="margin-bottom:16px;" onclick="addEventForm()">➕ নতুন ইভেন্ট</button>
+                <div id="eventFormContainer"></div>
+                <table class="admin-table"><thead><tr><th>নাম</th><th>তারিখ</th><th>সময়</th><th>স্থান</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody>
+                ${data.events.map(e=>`<tr>
+                  <td>${e.name}</td><td>${e.date}</td><td>${e.time}</td><td>${e.location}</td><td>${e.status}</td>
+                  <td><button class="btn-sm btn-edit" onclick="editEvent(${e.id})">✏️</button> <button class="btn-sm btn-del" onclick="deleteEvent(${e.id})">🗑️</button></td>
+                </tr>`).join('')}
+                </tbody></table>
+              `;
+                    break;
+                case 'manageNotices':
+                    main.innerHTML = `
+                <h3>📢 নোটিশ ব্যবস্থাপনা</h3>
+                <button class="btn-primary" style="margin-bottom:16px;" onclick="addNoticeForm()">➕ নতুন নোটিশ</button>
+                <div id="noticeFormContainer"></div>
+                <table class="admin-table"><thead><tr><th>শিরোনাম</th><th>তারিখ</th><th>গুরুত্বপূর্ণ</th><th>অ্যাকশন</th></tr></thead><tbody>
+                ${data.notices.map(n=>`<tr>
+                  <td>${n.title}</td><td>${n.date}</td><td>${n.important?'✅':'❌'}</td>
+                  <td><button class="btn-sm btn-edit" onclick="editNotice(${n.id})">✏️</button> <button class="btn-sm btn-del" onclick="deleteNotice(${n.id})">🗑️</button></td>
+                </tr>`).join('')}
+                </tbody></table>
+              `;
+                    break;
+                case 'manageGallery':
+                    main.innerHTML = `
+                <h3>🖼️ গ্যালারি ব্যবস্থাপনা</h3>
+                <button class="btn-primary" style="margin-bottom:16px;" onclick="addGalleryForm()">➕ নতুন ছবি যোগ</button>
+                <div id="galleryFormContainer"></div>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
+                ${data.gallery.map(g=>`<div style="background:var(--bg-card);padding:16px;border-radius:8px;text-align:center;box-shadow:var(--shadow);">
+                  <div style="font-size:3rem;">${g.emoji}</div><p>${g.caption}</p>
+                  <button class="btn-sm btn-del" onclick="deleteGallery(${g.id})">🗑️</button>
+                </div>`).join('')}
+                </div>
+              `;
+                    break;
+                case 'manageMembers':
+                    main.innerHTML = `
+                <h3>👥 সদস্য ডাটাবেস</h3>
+                <table class="admin-table"><thead><tr><th>সদস্য নং</th><th>নাম</th><th>ফোন</th><th>ইমেইল</th><th>যোগদান</th><th>অ্যাকশন</th></tr></thead><tbody>
+                ${data.members.map(m=>`<tr>
+                  <td>${m.memNo}</td><td>${m.name}</td><td>${m.phone}</td><td>${m.email}</td><td>${m.joined}</td>
+                  <td><button class="btn-sm btn-del" onclick="deleteMember(${m.id})">🗑️</button></td>
+                </tr>`).join('')}
+                </tbody></table>
+                ${data.members.length===0?'<p>কোনো সদস্য নেই</p>':''}
+              `;
+                    break;
+                case 'settings':
+                    main.innerHTML = `
+                <h3>⚙️ ওয়েবসাইট সেটিংস</h3>
+                <div class="form-group"><label>লাইব্রেরির নাম (বাংলা)</label><input type="text" id="setLibName" value="${data.libraryName}"></div>
+                <div class="form-group"><label>Library Name (English)</label><input type="text" id="setLibNameEn" value="${data.libraryNameEn}"></div>
+                <div class="form-group"><label>ঠিকানা (বাংলা)</label><input type="text" id="setAddress" value="${data.address}"></div>
+                <div class="form-group"><label>Address (English)</label><input type="text" id="setAddressEn" value="${data.addressEn}"></div>
+                <div class="form-group"><label>ফোন</label><input type="text" id="setPhone" value="${data.phone}"></div>
+                <div class="form-group"><label>ইমেইল</label><input type="text" id="setEmail" value="${data.email}"></div>
+                <button class="btn-primary" onclick="saveSettings()">💾 সেটিংস সংরক্ষণ</button>
+              `;
+                    break;
+            }
+        }
+
+        function saveFounder() {
+            data.founder.name = document.getElementById('founderNameBn').value;
+            data.founder.nameEn = document.getElementById('founderNameEn').value;
+            data.founder.bio = document.getElementById('founderBioBn').value;
+            data.founder.bioEn = document.getElementById('founderBioEn').value;
+            saveData();
+            init();
+            alert('সংরক্ষিত! | Saved!');
+        }
+
+        function saveChairman() {
+            data.chairman.name = document.getElementById('chairmanNameBn').value;
+            data.chairman.nameEn = document.getElementById('chairmanNameEn').value;
+            data.chairman.bio = document.getElementById('chairmanBioBn').value;
+            data.chairman.bioEn = document.getElementById('chairmanBioEn').value;
+            saveData();
+            init();
+            alert('সংরক্ষিত! | Saved!');
+        }
+
+        function saveSettings() {
+            data.libraryName = document.getElementById('setLibName').value;
+            data.libraryNameEn = document.getElementById('setLibNameEn').value;
+            data.address = document.getElementById('setAddress').value;
+            data.addressEn = document.getElementById('setAddressEn').value;
+            data.phone = document.getElementById('setPhone').value;
+            data.email = document.getElementById('setEmail').value;
+            saveData();
+            init();
+            alert('সেটিংস সংরক্ষিত! | Settings saved!');
+        }
+
+        function addBookForm() {
+            document.getElementById('bookFormContainer').innerHTML = `
+            <div style="background:var(--bg-alt);padding:16px;border-radius:8px;margin-bottom:16px;">
+              <h4>নতুন বই যোগ করুন</h4>
+              <div class="form-row">
+                <div class="form-group"><label>শিরোনাম (বাংলা)</label><input type="text" id="newBookTitle"></div>
+                <div class="form-group"><label>Title (English)</label><input type="text" id="newBookTitleEn"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>লেখক (বাংলা)</label><input type="text" id="newBookAuthor"></div>
+                <div class="form-group"><label>Author (English)</label><input type="text" id="newBookAuthorEn"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>ক্যাটাগরি</label><input type="text" id="newBookCat"></div>
+                <div class="form-group"><label>Category (EN)</label><input type="text" id="newBookCatEn"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>ISBN</label><input type="text" id="newBookIsbn"></div>
+                <div class="form-group"><label>কভার ইমোজি</label><input type="text" id="newBookCover" value="📖"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>মোট সংখ্যা</label><input type="number" id="newBookTotal" value="5"></div>
+                <div class="form-group"><label>উপলব্ধ</label><input type="number" id="newBookAvail" value="5"></div>
+              </div>
+              <button class="btn-primary" onclick="addBook()">✅ যোগ করুন</button>
+            </div>`;
+        }
+
+        function addBook() {
+            const book = {
+                id: Date.now(),
+                title: document.getElementById('newBookTitle').value || 'নতুন বই',
+                titleEn: document.getElementById('newBookTitleEn').value || 'New Book',
+                author: document.getElementById('newBookAuthor').value || 'অজানা',
+                authorEn: document.getElementById('newBookAuthorEn').value || 'Unknown',
+                category: document.getElementById('newBookCat').value || 'সাধারণ',
+                categoryEn: document.getElementById('newBookCatEn').value || 'General',
+                isbn: document.getElementById('newBookIsbn').value || '',
+                cover: document.getElementById('newBookCover').value || '📖',
+                total: parseInt(document.getElementById('newBookTotal').value) || 5,
+                available: parseInt(document.getElementById('newBookAvail').value) || 5,
+            };
+            data.books.push(book);
+            saveData();
+            switchAdminTab('manageBooks');
+            renderBooks();
+            renderFeaturedBooks();
+        }
+
+        function deleteBook(id) {
+            if (confirm('মুছে ফেলবেন? | Delete?')) {
+                data.books = data.books.filter(b => b.id !== id);
+                saveData();
+                switchAdminTab('manageBooks');
+                renderBooks();
+                renderFeaturedBooks();
+            }
+        }
+
+        function editBook(id) {
+            const b = data.books.find(x => x.id === id);
+            if (!b) return;
+            document.getElementById('bookFormContainer').innerHTML = `
+            <div style="background:var(--bg-alt);padding:16px;border-radius:8px;margin-bottom:16px;">
+              <h4>বই সম্পাদনা</h4>
+              <div class="form-row">
+                <div class="form-group"><label>শিরোনাম (বাংলা)</label><input type="text" id="editBookTitle" value="${b.title}"></div>
+                <div class="form-group"><label>Title (English)</label><input type="text" id="editBookTitleEn" value="${b.titleEn||''}"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>লেখক</label><input type="text" id="editBookAuthor" value="${b.author}"></div>
+                <div class="form-group"><label>Author (EN)</label><input type="text" id="editBookAuthorEn" value="${b.authorEn||''}"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>ক্যাটাগরি</label><input type="text" id="editBookCat" value="${b.category}"></div>
+                <div class="form-group"><label>Category (EN)</label><input type="text" id="editBookCatEn" value="${b.categoryEn||''}"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>উপলব্ধ</label><input type="number" id="editBookAvail" value="${b.available}"></div>
+                <div class="form-group"><label>মোট</label><input type="number" id="editBookTotal" value="${b.total}"></div>
+              </div>
+              <button class="btn-primary" onclick="updateBook(${id})">💾 আপডেট</button>
+            </div>`;
+        }
+
+        function updateBook(id) {
+            const b = data.books.find(x => x.id === id);
+            if (!b) return;
+            b.title = document.getElementById('editBookTitle').value;
+            b.titleEn = document.getElementById('editBookTitleEn').value;
+            b.author = document.getElementById('editBookAuthor').value;
+            b.authorEn = document.getElementById('editBookAuthorEn').value;
+            b.category = document.getElementById('editBookCat').value;
+            b.categoryEn = document.getElementById('editBookCatEn').value;
+            b.available = parseInt(document.getElementById('editBookAvail').value);
+            b.total = parseInt(document.getElementById('editBookTotal').value);
+            saveData();
+            switchAdminTab('manageBooks');
+            renderBooks();
+            renderFeaturedBooks();
+        }
+
+        function addEventForm() {
+            document.getElementById('eventFormContainer').innerHTML = `
+            <div style="background:var(--bg-alt);padding:16px;border-radius:8px;margin-bottom:16px;">
+              <h4>নতুন ইভেন্ট</h4>
+              <div class="form-group"><label>নাম (বাংলা)</label><input type="text" id="newEventName"></div>
+              <div class="form-group"><label>Name (English)</label><input type="text" id="newEventNameEn"></div>
+              <div class="form-row">
+                <div class="form-group"><label>তারিখ</label><input type="date" id="newEventDate"></div>
+                <div class="form-group"><label>সময়</label><input type="text" id="newEventTime"></div>
+              </div>
+              <div class="form-group"><label>স্থান</label><input type="text" id="newEventLoc"></div>
+              <div class="form-group"><label>স্ট্যাটাস</label><select id="newEventStatus"><option value="upcoming">আসন্ন</option><option value="previous">পূর্ববর্তী</option></select></div>
+              <button class="btn-primary" onclick="addEvent()">✅ যোগ করুন</button>
+            </div>`;
+        }
+
+        function addEvent() {
+            data.events.push({
+                id: Date.now(),
+                name: document.getElementById('newEventName').value || 'নতুন ইভেন্ট',
+                nameEn: document.getElementById('newEventNameEn').value || 'New Event',
+                date: document.getElementById('newEventDate').value || '',
+                time: document.getElementById('newEventTime').value || '',
+                location: document.getElementById('newEventLoc').value || '',
+                locationEn: document.getElementById('newEventLoc').value || '',
+                desc: '',
+                descEn: '',
+                status: document.getElementById('newEventStatus').value,
+            });
+            saveData();
+            switchAdminTab('manageEvents');
+            renderEvents();
+        }
+
+        function deleteEvent(id) {
+            if (confirm('মুছে ফেলবেন?')) {
+                data.events = data.events.filter(e => e.id !== id);
+                saveData();
+                switchAdminTab('manageEvents');
+                renderEvents();
+            }
+        }
+
+        function editEvent(id) {
+            const e = data.events.find(x => x.id === id);
+            if (!e) return;
+            document.getElementById('eventFormContainer').innerHTML = `
+            <div style="background:var(--bg-alt);padding:16px;border-radius:8px;">
+              <h4>ইভেন্ট সম্পাদনা</h4>
+              <div class="form-group"><label>নাম</label><input type="text" id="editEventName" value="${e.name}"></div>
+              <div class="form-group"><label>Name (EN)</label><input type="text" id="editEventNameEn" value="${e.nameEn||''}"></div>
+              <div class="form-row">
+                <div class="form-group"><label>তারিখ</label><input type="date" id="editEventDate" value="${e.date}"></div>
+                <div class="form-group"><label>সময়</label><input type="text" id="editEventTime" value="${e.time}"></div>
+              </div>
+              <button class="btn-primary" onclick="updateEvent(${id})">💾 আপডেট</button>
+            </div>`;
+        }
+
+        function updateEvent(id) {
+            const e = data.events.find(x => x.id === id);
+            if (!e) return;
+            e.name = document.getElementById('editEventName').value;
+            e.nameEn = document.getElementById('editEventNameEn').value;
+            e.date = document.getElementById('editEventDate').value;
+            e.time = document.getElementById('editEventTime').value;
+            saveData();
+            switchAdminTab('manageEvents');
+            renderEvents();
+        }
+
+        function addNoticeForm() {
+            document.getElementById('noticeFormContainer').innerHTML = `
+            <div style="background:var(--bg-alt);padding:16px;border-radius:8px;margin-bottom:16px;">
+              <h4>নতুন নোটিশ</h4>
+              <div class="form-group"><label>শিরোনাম (বাংলা)</label><input type="text" id="newNoticeTitle"></div>
+              <div class="form-group"><label>Title (English)</label><input type="text" id="newNoticeTitleEn"></div>
+              <div class="form-group"><label>বিষয়বস্তু</label><textarea id="newNoticeContent"></textarea></div>
+              <div class="form-group"><label>Content (EN)</label><textarea id="newNoticeContentEn"></textarea></div>
+              <div class="form-group"><label><input type="checkbox" id="newNoticeImp"> গুরুত্বপূর্ণ</label></div>
+              <button class="btn-primary" onclick="addNotice()">✅ যোগ করুন</button>
+            </div>`;
+        }
+
+        function addNotice() {
+            data.notices.push({
+                id: Date.now(),
+                title: document.getElementById('newNoticeTitle').value || 'নতুন নোটিশ',
+                titleEn: document.getElementById('newNoticeTitleEn').value || 'New Notice',
+                content: document.getElementById('newNoticeContent').value || '',
+                contentEn: document.getElementById('newNoticeContentEn').value || '',
+                date: new Date().toISOString().split('T')[0],
+                important: document.getElementById('newNoticeImp').checked,
+            });
+            saveData();
+            switchAdminTab('manageNotices');
+            renderLatestNotices();
+            renderAllNotices();
+        }
+
+        function deleteNotice(id) {
+            if (confirm('মুছে ফেলবেন?')) {
+                data.notices = data.notices.filter(n => n.id !== id);
+                saveData();
+                switchAdminTab('manageNotices');
+                renderLatestNotices();
+                renderAllNotices();
+            }
+        }
+
+        function editNotice(id) {
+            const n = data.notices.find(x => x.id === id);
+            if (!n) return;
+            document.getElementById('noticeFormContainer').innerHTML = `
+            <div style="background:var(--bg-alt);padding:16px;border-radius:8px;">
+              <h4>নোটিশ সম্পাদনা</h4>
+              <div class="form-group"><label>শিরোনাম</label><input type="text" id="editNoticeTitle" value="${n.title}"></div>
+              <div class="form-group"><label>Title (EN)</label><input type="text" id="editNoticeTitleEn" value="${n.titleEn||''}"></div>
+              <div class="form-group"><label>বিষয়বস্তু</label><textarea id="editNoticeContent">${n.content}</textarea></div>
+              <div class="form-group"><label><input type="checkbox" id="editNoticeImp" ${n.important?'checked':''}> গুরুত্বপূর্ণ</label></div>
+              <button class="btn-primary" onclick="updateNotice(${id})">💾 আপডেট</button>
+            </div>`;
+        }
+
+        function updateNotice(id) {
+            const n = data.notices.find(x => x.id === id);
+            if (!n) return;
+            n.title = document.getElementById('editNoticeTitle').value;
+            n.titleEn = document.getElementById('editNoticeTitleEn').value;
+            n.content = document.getElementById('editNoticeContent').value;
+            n.important = document.getElementById('editNoticeImp').checked;
+            saveData();
+            switchAdminTab('manageNotices');
+            renderLatestNotices();
+            renderAllNotices();
+        }
+
+        function addGalleryForm() {
+            document.getElementById('galleryFormContainer').innerHTML = `
+            <div style="background:var(--bg-alt);padding:16px;border-radius:8px;margin-bottom:16px;">
+              <h4>গ্যালারি আইটেম যোগ</h4>
+              <div class="form-group"><label>ইমোজি</label><input type="text" id="newGalleryEmoji" value="🖼️"></div>
+              <div class="form-group"><label>ক্যাপশন</label><input type="text" id="newGalleryCaption"></div>
+              <button class="btn-primary" onclick="addGallery()">✅ যোগ করুন</button>
+            </div>`;
+        }
+
+        function addGallery() {
+            data.gallery.push({
+                id: Date.now(),
+                emoji: document.getElementById('newGalleryEmoji').value || '🖼️',
+                caption: document.getElementById('newGalleryCaption').value || '',
+            });
+            saveData();
+            switchAdminTab('manageGallery');
+            renderGalleryPreview();
+            renderFullGallery();
+        }
+
+        function deleteGallery(id) {
+            if (confirm('মুছে ফেলবেন?')) {
+                data.gallery = data.gallery.filter(g => g.id !== id);
+                saveData();
+                switchAdminTab('manageGallery');
+                renderGalleryPreview();
+                renderFullGallery();
+            }
+        }
+
+        function deleteMember(id) {
+            if (confirm('সদস্য মুছে ফেলবেন?')) {
+                data.members = data.members.filter(m => m.id !== id);
+                saveData();
+                switchAdminTab('manageMembers');
+            }
+        }
+
+        // ==================== KEYBOARD SHORTCUTS ====================
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'a') {
+                e.preventDefault();
+                openAdminLogin();
+            }
+            if (e.key === 'Escape') {
+                document.getElementById('lightbox').classList.remove('active');
+                document.getElementById('adminLoginModal').style.display = 'none';
+            }
+        });
+
+        // Close modals on outside click
+        document.getElementById('adminLoginModal').addEventListener('click', function(e) {
+            if (e.target === this) this.style.display = 'none';
+        });
+
+        // ==================== INITIALIZE ====================
+        init();
+        renderBooks();
+        renderFullGallery();
+        renderEvents();
+        renderAllNotices();
+        console.log('📚 প্রতীতি লাইব্রেরী | Prôtiti Library - Fully Loaded');
+        console.log('🔑 Admin Login: username=admin, password=admin123');
+        console.log('💡 Press Ctrl+A for quick admin access');
+        console.log('🌓 Theme toggle & 🌐 Language switcher ready');
+    </script>
+</body>
+</html>
